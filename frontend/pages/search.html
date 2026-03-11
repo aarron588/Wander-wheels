@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Buses - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Search Buses</h1>
+        
+        <div class="search-container">
+            <input type="text" id="source" placeholder="From (City)" class="search-input">
+            <input type="text" id="destination" placeholder="To (City)" class="search-input">
+            <input type="date" id="travelDate" class="search-input">
+            <button onclick="searchBuses()" class="btn btn-primary">Search</button>
+        </div>
+
+        <div id="busResults">
+            <!-- Bus results will be displayed here -->
+        </div>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/passenger.js?v=5"></script>
+</body>
+</html>

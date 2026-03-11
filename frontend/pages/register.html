@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Create Your Account</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" pattern="\d{10}" placeholder="10-digit phone number">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password (min 8 characters):</label>
+                    <input type="password" id="password" name="password" minlength="8" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" minlength="8" required>
+                </div>
+                <div class="form-group">
+                    <label for="role">I am a:</label>
+                    <select id="role" name="role" onchange="toggleBusOwnerFields()">
+                        <option value="passenger">Passenger</option>
+                        <option value="bus_owner">Bus Owner</option>
+                    </select>
+                </div>
+
+                <!-- Bus Owner Fields (Hidden by default) -->
+                <div id="busOwnerFields" style="display: none;">
+                    <h4 style="color: #333; margin-top: 20px; border-bottom: 2px solid #007bff; padding-bottom: 10px;">Business/Operator Details</h4>
+                    <div class="form-group">
+                        <label for="companyName">Company Name: <span style="color: red;">*</span></label>
+                        <input type="text" id="companyName" name="companyName" placeholder="e.g., Express Travel Ltd.">
+                    </div>
+                    <div class="form-group">
+                        <label for="registrationNumber">Business Registration Number: <span style="color: red;">*</span></label>
+                        <input type="text" id="registrationNumber" name="registrationNumber" placeholder="e.g., BRN-2020-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="licenseNumber">License Number: <span style="color: red;">*</span></label>
+                        <input type="text" id="licenseNumber" name="licenseNumber" placeholder="e.g., LIC-2020-001">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyContact">Company Contact Number: <span style="color: red;">*</span></label>
+                        <input type="tel" id="companyContact" name="companyContact" inputmode="numeric" maxlength="10" pattern="\d{10}" placeholder="10-digit phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="officeAddress">Office Address: <span style="color: red;">*</span></label>
+                        <textarea id="officeAddress" name="officeAddress" rows="3" placeholder="Complete office address with street, city, state, postal code"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPerson">Contact Person Name:</label>
+                        <input type="text" id="contactPerson" name="contactPerson" placeholder="Full name of contact person">
+                    </div>
+                    <div class="form-group">
+                        <label for="panNumber">PAN Number:</label>
+                        <input type="text" id="panNumber" name="panNumber" placeholder="e.g., ABCDE1234F" >
+                        <small style="color: #999;">10-character PAN format</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="bankAccount">Bank Account Number:</label>
+                        <input type="text" id="bankAccount" name="bankAccount" placeholder="Bank account number">
+                    </div>
+                    <div class="form-group">
+                        <label for="ifscCode">IFSC Code:</label>
+                        <input type="text" id="ifscCode" name="ifscCode" placeholder="e.g., SBIN0001234" pattern="[A-Z]{4}0[A-Z0-9]{6}">
+                        <small style="color: #999;">11-character IFSC code</small>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p class="auth-link">Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js?v=5"></script>
+</body>
+</html>

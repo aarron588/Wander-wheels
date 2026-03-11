@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="mybookings.html">My Bookings</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="user-info" id="userInfo">
+                <!-- User info will be displayed here -->
+            </div>
+            <nav class="sidebar-nav">
+                <a href="search.html" class="nav-item">🔍 Search Buses</a>
+                <a href="mybookings.html" class="nav-item">🎫 My Bookings</a>
+                <a href="profile.html" class="nav-item">👤 Profile</a>
+                <a href="#feedbackSection" class="nav-item">💬 Feedback</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>Welcome to Your Dashboard</h1>
+            <p id="welcomeMsg">Loading...</p>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Bookings</h3>
+                    <p id="totalBookings">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Upcoming Trips</h3>
+                    <p id="upcomingTrips">0</p>
+                </div>
+            </div>
+
+            <div class="recent-bookings">
+                <h2>Recent Bookings</h2>
+                <div id="recentBookings">
+                    <!-- Recent bookings will be displayed here -->
+                </div>
+            </div>
+
+            <div class="recent-bookings" id="feedbackSection">
+                <h2>Send Feedback</h2>
+                <form id="feedbackForm" class="auth-card" style="max-width: 100%; margin-top: 1rem;">
+                    <div class="form-group">
+                        <label for="feedbackBooking">Booking</label>
+                        <select id="feedbackBooking" required>
+                            <option value="">Select Booking</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackRating">Rating</label>
+                        <select id="feedbackRating" required>
+                            <option value="">Select Rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Bad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackComment">Comment</label>
+                        <textarea id="feedbackComment" rows="4" placeholder="Share your experience" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/dashboard.js?v=3"></script>
+</body>
+</html>

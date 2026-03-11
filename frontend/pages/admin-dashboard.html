@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels Admin</div>
+            <ul class="nav-menu">
+                <li><a href="admin-dashboard.html">Dashboard</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" onclick="showSection('overview', this)" class="nav-item active">📊 Overview</a>
+                <a href="#" onclick="showSection('buses', this)" class="nav-item">🚌 Buses</a>
+                <a href="#" onclick="showSection('routes', this)" class="nav-item">📍 Routes</a>
+                <a href="#" onclick="showSection('pending-owners', this)" class="nav-item">⏳ Pending Approvals</a>
+                <a href="#" onclick="showSection('feedback', this)" class="nav-item">💬 Feedback</a>
+                <a href="#" onclick="showSection('messages', this)" class="nav-item">✉️ Messages <span id="adminUnreadBadge" style="display:none; background:#e74c3c; color:#fff; border-radius:50%; padding:1px 6px; font-size:0.75rem; margin-left:4px;"></span></a>
+
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div id="overviewSection" class="section">
+                <h1>System Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Buses</h3>
+                        <p id="totalBuses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Bookings</h3>
+                        <p id="totalBookings">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="busesSection" class="section" style="display:none;">
+                <h2>Manage Buses</h2>
+                <table id="busesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Type</th>
+                            <th>Seats</th>
+                            <th>Owner</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="routesSection" class="section" style="display:none;">
+                <h2>Manage Routes</h2>
+                <button onclick="showAddRouteForm()" class="btn btn-primary">Add New Route</button>
+                <table id="routesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Distance (km)</th>
+                            <th>Base Fare</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="pendingOwnersSection" class="section" style="display:none;">
+                <h2>Pending Approvals</h2>
+                <h3>Bus Owners</h3>
+                <table id="pendingOwnersTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Company</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Company Contact</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <div id="pendingOwnerReviewPanel" class="booking-card" style="display:none; margin-top: 1rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap: 12px;">
+                        <h3 style="margin:0;">Bus Owner Review Details</h3>
+                        <button type="button" class="btn btn-secondary" onclick="closePendingOwnerReview()">Close</button>
+                    </div>
+                    <div id="pendingOwnerReviewContent" style="margin-top: 0.75rem;"></div>
+                    <div style="display:flex; gap:10px; margin-top: 1rem;">
+                        <button id="approveReviewedOwnerBtn" type="button" class="btn btn-primary">Approve Owner</button>
+                        <button id="rejectReviewedOwnerBtn" type="button" class="btn btn-danger">Reject Owner</button>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">Buses</h3>
+                <table id="pendingBusesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus Name</th>
+                            <th>Registration</th>
+                            <th>Type</th>
+                            <th>Seats</th>
+                            <th>Company</th>
+                            <th>Owner</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <div id="pendingBusReviewPanel" class="booking-card" style="display:none; margin-top: 1rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap: 12px;">
+                        <h3 style="margin:0;">Bus Review Details</h3>
+                        <button type="button" class="btn btn-secondary" onclick="closePendingBusReview()">Close</button>
+                    </div>
+                    <div id="pendingBusReviewContent" style="margin-top: 0.75rem;"></div>
+                    <div style="display:flex; gap:10px; margin-top: 1rem;">
+                        <button id="approveReviewedBusBtn" type="button" class="btn btn-primary">Approve Bus</button>
+                        <button id="rejectReviewedBusBtn" type="button" class="btn btn-danger">Reject Bus</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="feedbackSection" class="section" style="display:none;">
+                <h2>Passenger Feedback</h2>
+                <table id="feedbackTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Email</th>
+                            <th>Bus</th>
+                            <th>Company</th>
+                            <th>Rating</th>
+                            <th>Comment</th>
+                            <th>Warning</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="messagesSection" class="section" style="display:none;">
+                <h2>Bus Owner Messages</h2>
+                <div id="adminMessagesList"><p>Loading...</p></div>
+
+                <div id="replyPanel" class="booking-card" style="display:none; margin-top:1.5rem;">
+                    <h3>Reply to Message</h3>
+                    <div id="replyContext" style="background:#f8f9fa; padding:1rem; border-radius:6px; margin-bottom:1rem;"></div>
+                    <div class="form-group">
+                        <label for="replyText">Your Reply</label>
+                        <textarea id="replyText" rows="4" placeholder="Type your reply..." style="width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:4px; font-family:inherit; resize:vertical;"></textarea>
+                    </div>
+                    <div style="display:flex; gap:0.75rem;">
+                        <button onclick="submitAdminReply()" class="btn btn-primary">Send Reply</button>
+                        <button onclick="closeReplyPanel()" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../js/api.js?v=5"></script>
+    <script src="../js/admin.js?v=23"></script>
+</body>
+</html>

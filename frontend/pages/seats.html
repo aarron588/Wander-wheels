@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seat Selection - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="search.html">Search</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Select Your Seats</h1>
+        
+        <div class="seat-layout">
+            <div id="seatContainer" class="seat-grid">
+                <!-- Seats will be generated here -->
+            </div>
+        </div>
+
+        <div class="booking-summary">
+            <h2>Booking Summary</h2>
+            <div id="summaryInfo">
+                <!-- Summary will be displayed here -->
+            </div>
+            <div class="form-group">
+                <h3>Passenger Details</h3>
+                <div id="passengerDetails">
+                    <!-- Passenger input fields will be generated here -->
+                </div>
+            </div>
+            <div class="cancellation-policy">
+                <h4>📋 Cancellation Policy</h4>
+                <ul>
+                    <li><strong>More than 24 hours before departure:</strong> Full refund (100%)</li>
+                    <li><strong>12–24 hours before departure:</strong> 50% refund</li>
+                    <li><strong>Less than 12 hours before departure:</strong> No refund</li>
+                    <li><strong>No-show:</strong> No refund</li>
+                </ul>
+                <p>Refunds are processed within 5–7 business days to the original payment method.</p>
+            </div>
+            <button onclick="proceedToPayment()" class="btn btn-primary">Proceed to Payment</button>
+        </div>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/seating.js?v=5"></script>
+</body>
+</html>

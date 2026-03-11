@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Ticket - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="tracking.html">Track Bus</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Your E-Tickets</h1>
+        
+        <div id="ticketContainer">
+            <!-- E-tickets will be displayed here -->
+        </div>
+
+        <button onclick="downloadTicket()" class="btn btn-primary">Download Tickets</button>
+        <button onclick="window.print()" class="btn btn-secondary">Print Tickets</button>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/ticket.js?v=3"></script>
+</body>
+</html>

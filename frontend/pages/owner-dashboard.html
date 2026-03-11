@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Owner Dashboard - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels - Bus Owner</div>
+            <ul class="nav-menu">
+                <li><a href="owner-dashboard.html">Dashboard</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" onclick="showSection('overview', this)" class="nav-item active">📊 Overview</a>
+                <a href="#" onclick="showSection('buses', this)" class="nav-item">🚌 My Buses</a>
+                <a href="#" onclick="showSection('schedules', this)" class="nav-item">📅 Schedules</a>
+                <a href="#" onclick="showSection('warnings', this)" class="nav-item">⚠️ Warnings</a>
+                <a href="#" onclick="showSection('contact', this)" class="nav-item">✉️ Contact Admin</a>
+                <a href="#" onclick="showSection('profile', this)" class="nav-item">👤 Profile</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div id="overviewSection" class="section">
+                <h1>Bus Owner Dashboard</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Buses</h3>
+                        <p id="totalBuses">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="totalRevenue">₹0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="busesSection" class="section" style="display:none;">
+                <h2>Manage Buses</h2>
+                <button id="addBusBtn" class="btn btn-primary">Add New Bus</button>
+
+                <div id="addBusFormContainer" class="booking-card" style="display:none; margin-top: 20px;">
+                    <h3>Add New Bus - Complete Details</h3>
+                    <form id="addBusForm" enctype="multipart/form-data">
+                        
+                        <!-- BASIC BUS INFORMATION -->
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4>🚌 Basic Bus Information</h4>
+                            <div class="form-group">
+                                <label for="busName">Bus Name: <span style="color: red;">*</span></label>
+                                <input type="text" id="busName" required placeholder="e.g., Express Delhi-Mumbai">
+                            </div>
+                            <div class="form-group">
+                                <label for="busType">Bus Type: <span style="color: red;">*</span></label>
+                                <select id="busType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="AC">AC</option>
+                                    <option value="Non-AC">Non-AC</option>
+                                    <option value="Sleeper">Sleeper</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="totalSeats">Total Seats: <span style="color: red;">*</span></label>
+                                <input type="number" id="totalSeats" min="1" max="80" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="manufacturer">Manufacturer:</label>
+                                <input type="text" id="manufacturer" placeholder="e.g., Volvo, Mercedes">
+                            </div>
+                            <div class="form-group">
+                                <label for="modelYear">Model Year:</label>
+                                <input type="number" id="modelYear" min="1990" max="2100" placeholder="e.g., 2023">
+                            </div>
+                        </div>
+
+                        <!-- AMENITIES -->
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4>✨ Amenities</h4>
+                            <p style="font-size: 0.9em; color: #666;">Select the amenities available in this bus:</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="hasWifi" value="true">
+                                    <label for="hasWifi" style="margin: 0;">📡 WiFi</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="hasChargingPort" value="true">
+                                    <label for="hasChargingPort" style="margin: 0;">🔌 Charging Port</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="hasBlanket" value="true">
+                                    <label for="hasBlanket" style="margin: 0;">🛌 Blanket</label>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="hasWaterBottle" value="true">
+                                    <label for="hasWaterBottle" style="margin: 0;">💧 Water Bottle</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SAFETY & FITNESS DETAILS -->
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4>🛡️ Safety & Fitness Details</h4>
+                            <div class="form-group">
+                                <label for="numberPlate">Number Plate Information: <span style="color: red;">*</span></label>
+                                <input type="text" id="numberPlate" required placeholder="e.g., DL-01-AB-1234">
+                            </div>
+                            <div class="form-group">
+                                <label for="rtoApproval">RTO Approval Certificate Number:</label>
+                                <input type="text" id="rtoApproval" placeholder="e.g., RTO-2023-001">
+                            </div>
+                            <div class="form-group">
+                                <label for="fitnessCertificateNumber">Fitness Certificate Number:</label>
+                                <input type="text" id="fitnessCertificateNumber" placeholder="e.g., FC-2023-001">
+                            </div>
+                            <div class="form-group">
+                                <label for="fitnessExpiryDate">Fitness Certificate Expiry Date:</label>
+                                <input type="date" id="fitnessExpiryDate">
+                            </div>
+                            <div class="form-group">
+                                <label for="fitnessDetails">Additional Fitness Details:</label>
+                                <textarea id="fitnessDetails" rows="3" placeholder="e.g., Regular maintenance schedule, safety equipment, emergency exits, etc."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- BUS IMAGES -->
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                            <h4>📸 Bus Images</h4>
+                            <p style="font-size: 0.9em; color: #666;">Upload photos of your bus (up to 10 images, max 5MB each)</p>
+                            <div class="form-group">
+                                <input type="file" id="busImages" multiple accept="image/*" style="padding: 10px; border: 2px dashed #ccc; border-radius: 4px; width: 100%;">
+                                <small style="color: #999; display: block; margin-top: 5px;">Supported formats: JPG, PNG, WebP (Max size: 5MB per image)</small>
+                                <div id="imagePreview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="btn btn-primary">Save Bus with Complete Details</button>
+                            <button type="button" id="cancelAddBusBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table id="busesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bus Name</th>
+                            <th>Type</th>
+                            <th>Seats</th>
+                            <th>Amenities</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+
+                <div id="busDetailsPanel" class="booking-card" style="display:none; margin-top: 20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <h3 style="margin:0;">Bus Details</h3>
+                        <button type="button" class="btn btn-secondary" onclick="closeBusDetails()">Close</button>
+                    </div>
+                    <div id="busDetailsContent"></div>
+                </div>
+            </div>
+
+            <div id="schedulesSection" class="section" style="display:none;">
+                <h2>Manage Schedules</h2>
+                <button id="addScheduleBtn" class="btn btn-primary">Add New Schedule</button>
+
+                <div id="addScheduleFormContainer" class="booking-card" style="display:none; margin-top: 20px;">
+                    <h3>Add New Schedule</h3>
+                    <form id="addScheduleForm">
+                        <div class="form-group">
+                            <label for="scheduleBusId">Bus:</label>
+                            <select id="scheduleBusId" required>
+                                <option value="">Select Bus</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleRouteId">Route:</label>
+                            <select id="scheduleRouteId" required>
+                                <option value="">Select Route</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleDepartureDate">Departure Date:</label>
+                            <input type="date" id="scheduleDepartureDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleDepartureTime">Departure Time:</label>
+                            <input type="time" id="scheduleDepartureTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleArrivalTime">Arrival Time:</label>
+                            <input type="time" id="scheduleArrivalTime" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="schedulePrice">Price:</label>
+                            <input type="number" id="schedulePrice" min="1" step="0.01" required>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <button type="submit" class="btn btn-primary">Save Schedule</button>
+                            <button type="button" id="cancelAddScheduleBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table id="schedulesTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bus</th>
+                            <th>Route</th>
+                            <th>Date</th>
+                            <th>Departure</th>
+                            <th>Available Seats</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="warningsSection" class="section" style="display:none;">
+                <h2>Admin Warnings</h2>
+                <table id="warningsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Bus</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="profileSection" class="section" style="display:none;">
+                <h2>My Profile</h2>
+                <div id="profileInfo"></div>
+            </div>
+
+            <div id="contactSection" class="section" style="display:none;">
+                <h2>Contact Admin</h2>
+
+                <div class="booking-card" style="margin-bottom: 1.5rem;">
+                    <h3>Send a Message</h3>
+                    <div class="form-group">
+                        <label for="msgSubject">Subject</label>
+                        <input type="text" id="msgSubject" maxlength="200" placeholder="e.g., Issue with route approval" style="width:100%;">
+                    </div>
+                    <div class="form-group">
+                        <label for="msgBody">Message</label>
+                        <textarea id="msgBody" rows="5" placeholder="Describe your issue or query..." style="width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:4px; font-family:inherit; resize:vertical;"></textarea>
+                    </div>
+                    <button onclick="sendContactMessage()" class="btn btn-primary">Send Message</button>
+                </div>
+
+                <h3>Your Previous Messages</h3>
+                <div id="contactMessagesList"><p>Loading...</p></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/api.js?v=6"></script>
+    <script src="../js/owner.js?v=16"></script>
+</body>
+</html>

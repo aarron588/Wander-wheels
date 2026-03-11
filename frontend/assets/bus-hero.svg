@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Wander Wheels Bus Illustration</title>
+  <desc id="desc">A modern bus travelling on a road with hills and sky.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c8ecff" />
+      <stop offset="100%" stop-color="#f4fbff" />
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4b5563" />
+      <stop offset="100%" stop-color="#374151" />
+    </linearGradient>
+    <linearGradient id="busBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7b7b" />
+      <stop offset="100%" stop-color="#ff5a5a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="420" fill="url(#sky)" />
+
+  <circle cx="120" cy="88" r="40" fill="#ffe38a" />
+  <path d="M0 290 Q160 220 320 280 T640 260 T960 290 L960 340 L0 340 Z" fill="#b7ddb0" />
+
+  <rect x="0" y="300" width="960" height="120" fill="url(#road)" />
+  <rect x="40" y="356" width="880" height="8" rx="4" fill="#e5e7eb" />
+
+  <g transform="translate(180 130)">
+    <rect x="0" y="30" width="600" height="180" rx="26" fill="url(#busBody)" />
+    <rect x="12" y="42" width="576" height="96" rx="18" fill="#ffd3d3" opacity="0.7" />
+
+    <rect x="34" y="58" width="92" height="64" rx="8" fill="#ecfeff" />
+    <rect x="140" y="58" width="92" height="64" rx="8" fill="#ecfeff" />
+    <rect x="246" y="58" width="92" height="64" rx="8" fill="#ecfeff" />
+    <rect x="352" y="58" width="92" height="64" rx="8" fill="#ecfeff" />
+    <rect x="458" y="58" width="92" height="64" rx="8" fill="#ecfeff" />
+
+    <rect x="490" y="126" width="74" height="84" rx="10" fill="#fff1f1" />
+    <rect x="20" y="150" width="38" height="24" rx="6" fill="#fff1f1" />
+    <rect x="542" y="150" width="38" height="24" rx="6" fill="#fff1f1" />
+
+    <circle cx="140" cy="222" r="34" fill="#111827" />
+    <circle cx="140" cy="222" r="16" fill="#9ca3af" />
+    <circle cx="470" cy="222" r="34" fill="#111827" />
+    <circle cx="470" cy="222" r="16" fill="#9ca3af" />
+
+    <text x="40" y="186" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">
+      WANDER WHEELS
+    </text>
+  </g>
+</svg>

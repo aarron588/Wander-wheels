@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Tracking - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="eticket.html">My Tickets</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Live Bus Tracking</h1>
+        
+        <div class="tracking-info">
+            <div id="trackingDetails">
+                <!-- Tracking details will be displayed here -->
+            </div>
+            
+            <div id="mapContainer" style="width: 100%; height: 500px; border: 1px solid #ccc; margin-top: 20px;">
+                <!-- Map will be integrated here -->
+                <p style="padding: 20px;">Map integration (Google Maps API)</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/tracking.js?v=2"></script>
+</body>
+</html>

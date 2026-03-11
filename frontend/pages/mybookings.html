@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Wander Wheels</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🚌 Wander Wheels</div>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>My Bookings</h1>
+        
+        <div class="filters">
+            <button onclick="filterBookings('all')" class="filter-btn active">All</button>
+            <button onclick="filterBookings('confirmed')" class="filter-btn">Confirmed</button>
+            <button onclick="filterBookings('completed')" class="filter-btn">Completed</button>
+            <button onclick="filterBookings('cancelled')" class="filter-btn">Cancelled</button>
+        </div>
+
+        <div id="bookingsList" class="bookings-grid">
+            <!-- Bookings will be displayed here -->
+        </div>
+    </div>
+
+    <script src="../js/api.js?v=2"></script>
+    <script src="../js/mybookings.js?v=2"></script>
+</body>
+</html>
